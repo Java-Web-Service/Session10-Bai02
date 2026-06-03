@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.6'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.re'
+version = '0.0.1-SNAPSHOT'
+description = 'bai02'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. Thư viện Web (Để chạy REST API, Controller)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 2. Thư viện JPA (Để dùng @Entity, @Repository, kết nối Database)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 3. Thư viện Validation (Để dùng @NotBlank, @DecimalMin trong DTO/Entity)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // 4. Thư viện Lombok (Để dùng @Data, @Getter, @Setter)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 5. Kết nối MySQL (Ní nhớ đổi driver nếu dùng DB khác)
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // Thư viện Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
